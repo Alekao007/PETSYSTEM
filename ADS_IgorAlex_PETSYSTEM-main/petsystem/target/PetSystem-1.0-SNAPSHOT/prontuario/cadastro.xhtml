@@ -1,0 +1,76 @@
+<ui:composition
+    template="/WEB-INF/template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:f="http://xmlns.jcp.org/jsf/core"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Cadastro de Prontuário - PetSystem</ui:define>
+
+    <ui:define name="content">
+        <div class="card">
+            <div class="form-wrap">
+                    <p:panel header="Cadastro de Prontuário">
+    <h:form id="form">
+        <p:messages id="messages" showDetail="true" closable="true" />
+
+        <div class="ui-fluid">
+            <div class="p-formgrid p-grid">
+                <!-- Data -->
+                <div class="p-field p-col-12 p-md-3">
+                    <p:outputLabel for="data" value="Data:" />
+                    <p:datePicker id="data"
+                                  value="#{prontuarioController.prontuario.dataCriacao}"
+                                  showIcon="true" touchUI="false"
+                                  required="true"
+                                  requiredMessage="Informe a data." />
+                </div>
+
+                <!-- Animal -->
+                <div class="p-field p-col-12 p-md-9">
+                    <p:outputLabel for="animal" value="Animal: *" />
+                    <p:selectOneMenu id="animal"
+                                     value="#{prontuarioController.animalSelecionado}"
+                                     converter="animalConverter"
+                                     required="true"
+                                     requiredMessage="Selecione um animal."
+                                     style="width:100%">
+                        <f:selectItem itemLabel="-- selecione --" itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItems value="#{prontuarioController.listaAnimais}"
+                                       var="a"
+                                       itemLabel="#{a.nome} (Tutor: #{a.tutor.nome})"
+                                       itemValue="#{a}" />
+                    </p:selectOneMenu>
+                </div>
+
+                <!-- Observações -->
+                <div class="p-field p-col-12">
+                    <p:outputLabel for="observacoes" value="Observações:" />
+                    <p:inputTextarea id="observacoes"
+                                     value="#{prontuarioController.prontuario.observacoes}"
+                                     rows="4"
+                                     autoResize="false" />
+                </div>
+            </div>
+        </div>
+
+        <p:separator />
+
+        <p:commandButton value="Salvar"
+                         action="#{prontuarioController.salvar}"
+                         update="messages"
+                         icon="pi pi-save"
+                         styleClass="ui-button-primary" />
+
+        <p:button value="Voltar"
+                  outcome="/prontuario/lista?faces-redirect=true"
+                  icon="pi pi-arrow-left"
+                  styleClass="ui-button-secondary"
+                  style="margin-left:.5rem" />
+    </h:form>
+</p:panel>
+                </div>
+        </div>
+    </ui:define>
+</ui:composition>
